@@ -1,0 +1,22 @@
+{
+  "name": "luau-skills",
+  "owner": {
+    "name": "StackFox Labs",
+    "url": "https://labs.stackfox.dev"
+  },
+  "metadata": {
+    "description": "Agent skills for Luau and Roblox development."
+  },
+  "plugins": [
+    {
+      "name": "luau-skills",
+      "source": "./skills/luau",
+      "description": "Agent skills for the Luau language, including syntax, types, performance, and idiomatic patterns."
+    },
+    {
+      "name": "roblox-skills",
+      "source": "./skills/roblox",
+      "description": "Agent skills for Roblox development, including architecture, networking, engine APIs, data systems, cloud integrations, and OAuth workflows."
+    }
+  ]
+}

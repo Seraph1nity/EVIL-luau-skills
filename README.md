@@ -2,7 +2,7 @@
 
 Agent skills for Luau and Roblox development.
 
-`luau-skills` is a collection of reusable `SKILL.md` files for the open agent skills ecosystem, designed to help coding agents work effectively with **Luau** and **Roblox codebases**.
+`luau-skills` is a curated collection of reusable agent skills designed for the `skills` CLI. Each skill provides structured instructions and supporting references to help coding agents work effectively with **Luau** and **Roblox**.
 
 ---
 
@@ -14,64 +14,53 @@ Install all skills from this repository:
 npx skills add stackfox-labs/luau-skills
 ```
 
-List available skills before installing:
+List available skills:
 
 ```bash
 npx skills add stackfox-labs/luau-skills --list
 ```
 
-Install specific skills:
+Install a specific skill:
 
 ```bash
-npx skills add stackfox-labs/luau-skills --skill luau-best-practices
+npx skills add stackfox-labs/luau-skills --skill luau-core
 ```
 
 ---
 
-## What this repository is
+## Available Skills
 
-This repository contains **agent skills** — reusable instruction sets that extend coding agents like Codex, Claude Code, Cursor, OpenCode, and others.
+### Luau
 
-Each skill is defined in a `SKILL.md` file using YAML frontmatter and follows the Agent Skills specification.
+* `luau-core` — Idiomatic Luau syntax, control flow, and core language patterns
+* `luau-types` — Type system, strict mode, generics, and type-safe design
+* `luau-performance` — Profiling, optimization, and runtime-aware coding
 
----
+### Roblox
 
-## Goals
-
-This project aims to provide practical, reusable skills for:
-
-* Luau syntax and language patterns
-* Type annotations and strict typing workflows
-* Roblox APIs and engine conventions
-* Project structure and architecture patterns
-* Common Roblox development workflows
-* Maintainable and scalable Luau code practices
-
----
-
-## Scope
-
-This repository focuses on **agent-usable instructions** for real-world Luau and Roblox workflows.
-
-It is intended to complement official documentation, not replace it.
+* `roblox-core` — Project structure, scripting patterns, and runtime fundamentals
+* `roblox-networking` — Remotes, replication, and secure client-server design
+* `roblox-api` — Engine APIs, datatypes, globals, and libraries
+* `roblox-data` — DataStores, MemoryStores, and distributed state
+* `roblox-cloud` — Open Cloud APIs, webhooks, and external integrations
+* `roblox-oauth` — OAuth flows, tokens, scopes, and authentication
 
 ---
 
 ## Contributing
 
-Contributions are welcome, especially for skills covering:
+Contributions are welcome.
 
-* Luau language usage
-* Roblox APIs and patterns
-* UI architecture
-* Networking and remotes
-* Testing and debugging workflows
-* Project structure and scaling practices
+Good contributions typically:
 
-Keep skills:
+* improve clarity or correctness
+* add high-value patterns or workflows
+* expand reference coverage within an existing skill
+
+When contributing, keep skills:
 
 * Focused
-* Reusable
+* Non-overlapping
 * Practical
 * Agent-friendly
 
@@ -79,7 +68,7 @@ Keep skills:
 
 ## Maintained by
 
-Maintained by StackFox.
+StackFox Labs
 
 ---
 
