@@ -34,7 +34,7 @@ print(active)
 local attributes = script.Parent:GetAttributes()
 
 for key, value in attributes do
-	print(key, value)
+    print(key, value)
 end
 ```
 
@@ -44,7 +44,7 @@ end
 local part = script.Parent
 
 part:GetAttributeChangedSignal("GrowthRate"):Connect(function()
-	print(part:GetAttribute("GrowthRate"))
+    print(part:GetAttribute("GrowthRate"))
 end)
 ```
 
@@ -56,9 +56,9 @@ end)
 local part = script.Parent
 
 if not part:GetAttribute("Busy") then
-	part:SetAttribute("Busy", true)
-	task.wait(1)
-	part:SetAttribute("Busy", false)
+    part:SetAttribute("Busy", true)
+    task.wait(1)
+    part:SetAttribute("Busy", false)
 end
 ```
 

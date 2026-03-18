@@ -74,13 +74,13 @@
 local board = game:GetService("MemoryStoreService"):GetSortedMap("AuctionBoard")
 
 board:UpdateAsync("item/42", function(current, sortKey)
-	current = current or {highestBid = 0}
-	if current.highestBid >= 500 then
-		return nil
-	end
+    current = current or {highestBid = 0}
+    if current.highestBid >= 500 then
+        return nil
+    end
 
-	current.highestBid = 500
-	return current, 500
+    current.highestBid = 500
+    return current, 500
 end, 120)
 ```
 
@@ -89,12 +89,12 @@ end, 120)
 ```lua
 local delaySeconds = 1
 for attempt = 1, 5 do
-	local ok, result = pcall(operation)
-	if ok then
-		return result
-	end
+    local ok, result = pcall(operation)
+    if ok then
+        return result
+    end
 
-	task.wait(delaySeconds)
-	delaySeconds *= 2
+    task.wait(delaySeconds)
+    delaySeconds *= 2
 end
 ```

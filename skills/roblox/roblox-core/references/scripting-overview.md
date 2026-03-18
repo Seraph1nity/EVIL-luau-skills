@@ -26,7 +26,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local SharedConfig = require(ReplicatedStorage:WaitForChild("SharedConfig"))
 
 local function onPlayerAdded(player)
-	print(player.Name, SharedConfig.RoundLength)
+    print(player.Name, SharedConfig.RoundLength)
 end
 
 Players.PlayerAdded:Connect(onPlayerAdded)

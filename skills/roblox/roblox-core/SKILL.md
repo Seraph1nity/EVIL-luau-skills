@@ -123,8 +123,8 @@ Do not use this skill when the task is mainly about:
 -- ReplicatedStorage/Shared/Constants
 -- Shared module used by both sides.
 local Constants = {
-	MaxHealth = 100,
-	RoundLength = 120,
+    MaxHealth = 100,
+    RoundLength = 120,
 }
 
 return Constants
@@ -139,7 +139,7 @@ local ReplicatedStorage = game:GetService("ReplicatedStorage")
 local RoundConfig = require(ReplicatedStorage:WaitForChild("RoundConfig"))
 
 local function onPlayerAdded(player)
-	print(player.Name, "joined; round length:", RoundConfig.RoundLength)
+    print(player.Name, "joined; round length:", RoundConfig.RoundLength)
 end
 
 Players.PlayerAdded:Connect(onPlayerAdded)
@@ -164,7 +164,7 @@ part:SetAttribute("Active", true)
 
 local changed = Instance.new("BindableEvent")
 changed.Event:Connect(function(state)
-	print("State changed:", state)
+    print("State changed:", state)
 end)
 
 changed:Fire(part:GetAttribute("Active"))

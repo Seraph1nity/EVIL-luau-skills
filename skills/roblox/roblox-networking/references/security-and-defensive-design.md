@@ -27,16 +27,16 @@
 
 ```lua
 local function allow(bucket, now, capacity, refillPerSecond)
-	local elapsed = now - bucket.last
-	bucket.tokens = math.min(capacity, bucket.tokens + elapsed * refillPerSecond)
-	bucket.last = now
+    local elapsed = now - bucket.last
+    bucket.tokens = math.min(capacity, bucket.tokens + elapsed * refillPerSecond)
+    bucket.last = now
 
-	if bucket.tokens >= 1 then
-		bucket.tokens -= 1
-		return true
-	end
+    if bucket.tokens >= 1 then
+        bucket.tokens -= 1
+        return true
+    end
 
-	return false
+    return false
 end
 ```
 
@@ -53,6 +53,6 @@ end
 
 ```lua
 CastSpellRemote.OnServerEvent:Connect(function(player, spellId, targetPosition)
-	-- Validate unlocks, cooldown, range, and value shape before broadcasting results.
+    -- Validate unlocks, cooldown, range, and value shape before broadcasting results.
 end)
 ```

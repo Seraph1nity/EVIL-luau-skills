@@ -48,7 +48,7 @@
 
 ```lua
 task.delay(0.25, function()
-	print("later")
+  print("later")
 end)
 
 local alpha = math.clamp(rawAlpha, 0, 1)

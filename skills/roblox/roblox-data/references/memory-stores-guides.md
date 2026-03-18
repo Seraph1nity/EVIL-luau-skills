@@ -68,8 +68,8 @@ local MemoryStoreService = game:GetService("MemoryStoreService")
 local servers = MemoryStoreService:GetHashMap("ActiveServers")
 
 servers:SetAsync(game.JobId, {
-	playerCount = #game:GetService("Players"):GetPlayers(),
-	region = "eu-west",
+    playerCount = #game:GetService("Players"):GetPlayers(),
+    region = "eu-west",
 }, 60)
 ```
 

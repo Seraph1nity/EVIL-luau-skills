@@ -60,7 +60,7 @@ local result = Workspace:Raycast(origin, direction, params)
 local Players = game:GetService("Players")
 
 Players.PlayerAdded:Connect(function(player)
-	print(player.Name)
+  print(player.Name)
 end)
 ```
 

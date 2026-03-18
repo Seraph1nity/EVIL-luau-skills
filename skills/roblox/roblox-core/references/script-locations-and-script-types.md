@@ -30,7 +30,7 @@
 ```lua
 -- ReplicatedStorage/Shared/InventoryConfig
 local InventoryConfig = {
-	MaxSlots = 20,
+    MaxSlots = 20,
 }
 
 return InventoryConfig
@@ -64,6 +64,6 @@ print("Runs on the client")
 ```lua
 -- ModuleScript in ReplicatedStorage
 return {
-	DisplayName = "Arena",
+    DisplayName = "Arena",
 }
 ```

@@ -26,13 +26,13 @@
 
 ```lua
 {
-	schemaVersion = 3,
-	coins = 1250,
-	inventory = {"sword", "potion"},
-	settings = {
-		music = true,
-		sensitivity = 0.8,
-	},
+    schemaVersion = 3,
+    coins = 1250,
+    inventory = {"sword", "potion"},
+    settings = {
+        music = true,
+        sensitivity = 0.8,
+    },
 }
 ```
 
@@ -58,11 +58,11 @@ local DataStoreService = game:GetService("DataStoreService")
 local store = DataStoreService:GetDataStore("PlayerProfiles")
 
 local function awardCurrency(userId, amount)
-	return store:UpdateAsync(("player/%d"):format(userId), function(current, keyInfo)
-		current = current or {schemaVersion = 1, currency = 0}
-		current.currency += amount
-		return current, keyInfo:GetUserIds(), keyInfo:GetMetadata()
-	end)
+    return store:UpdateAsync(("player/%d"):format(userId), function(current, keyInfo)
+        current = current or {schemaVersion = 1, currency = 0}
+        current.currency += amount
+        return current, keyInfo:GetUserIds(), keyInfo:GetMetadata()
+    end)
 end
 ```
 
@@ -73,6 +73,6 @@ local DataStoreService = game:GetService("DataStoreService")
 local leaderboard = DataStoreService:GetOrderedDataStore("CoinsLeaderboard")
 
 local function setCoins(userId, coins)
-	return leaderboard:SetAsync(("player/%d"):format(userId), coins)
+    return leaderboard:SetAsync(("player/%d"):format(userId), coins)
 end
 ```

@@ -23,15 +23,15 @@
 local UserInputService = game:GetService("UserInputService")
 
 local function updateInputMode()
-	local preferredInput = UserInputService.PreferredInput
+    local preferredInput = UserInputService.PreferredInput
 
-	if preferredInput == Enum.PreferredInput.Touch then
-		print("Touch")
-	elseif preferredInput == Enum.PreferredInput.Gamepad then
-		print("Gamepad")
-	else
-		print("KeyboardAndMouse")
-	end
+    if preferredInput == Enum.PreferredInput.Touch then
+        print("Touch")
+    elseif preferredInput == Enum.PreferredInput.Gamepad then
+        print("Gamepad")
+    else
+        print("KeyboardAndMouse")
+    end
 end
 
 updateInputMode()
@@ -53,10 +53,10 @@ UserInputService:GetPropertyChangedSignal("PreferredInput"):Connect(updateInputM
 local UserInputService = game:GetService("UserInputService")
 
 UserInputService.InputBegan:Connect(function(input, gameProcessed)
-	if gameProcessed then
-		return
-	end
+    if gameProcessed then
+        return
+    end
 
-	print(input.UserInputType)
+    print(input.UserInputType)
 end)
 ```

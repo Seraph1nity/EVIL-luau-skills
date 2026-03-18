@@ -136,8 +136,8 @@ InteractRemote:FireServer(targetId)
 ```lua
 -- Server: verify range, state, and target validity before applying effects.
 InteractRemote.OnServerEvent:Connect(function(player, targetId)
-	-- Validate player state, target existence, distance, cooldown, and permissions.
-	-- Then mutate shared state on the server.
+    -- Validate player state, target existence, distance, cooldown, and permissions.
+    -- Then mutate shared state on the server.
 end)
 ```
 

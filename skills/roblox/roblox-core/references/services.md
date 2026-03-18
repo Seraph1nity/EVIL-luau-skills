@@ -47,7 +47,7 @@ local Workspace = game:GetService("Workspace")
 local Players = game:GetService("Players")
 
 Players.PlayerAdded:Connect(function(player)
-	print("Joined:", player.Name)
+    print("Joined:", player.Name)
 end)
 ```
 

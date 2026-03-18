@@ -48,7 +48,7 @@ params.FilterType = Enum.RaycastFilterType.Exclude
 
 local result = Workspace:Raycast(Vector3.zero, Vector3.new(0, -50, 0), params)
 if result then
-	print(result.Instance, result.Position)
+    print(result.Instance, result.Position)
 end
 ```
 
@@ -58,7 +58,7 @@ end
 local part = script.Parent
 
 part.Touched:Connect(function(otherPart)
-	print(part.Name, "touched", otherPart.Name)
+    print(part.Name, "touched", otherPart.Name)
 end)
 ```
 

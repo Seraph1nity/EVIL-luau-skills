@@ -23,7 +23,7 @@
 local bindableEvent = Instance.new("BindableEvent")
 
 bindableEvent.Event:Connect(function(message)
-	print(message)
+    print(message)
 end)
 
 bindableEvent:Fire("Round started")
@@ -35,7 +35,7 @@ bindableEvent:Fire("Round started")
 local bindableFunction = Instance.new("BindableFunction")
 
 bindableFunction.OnInvoke = function(a, b)
-	return a + b
+    return a + b
 end
 
 print(bindableFunction:Invoke(2, 4))
@@ -50,7 +50,7 @@ local started = Instance.new("BindableEvent")
 RoundSignals.Started = started.Event
 
 function RoundSignals.fireStarted()
-	started:Fire()
+    started:Fire()
 end
 
 return RoundSignals
@@ -65,7 +65,7 @@ local ServerScriptService = game:GetService("ServerScriptService")
 local event = ServerScriptService:WaitForChild("RoundStarted")
 
 event.Event:Connect(function()
-	print("Update local server systems")
+    print("Update local server systems")
 end)
 ```
 

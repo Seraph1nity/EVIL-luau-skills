@@ -49,11 +49,11 @@ local success, reason = BuyItemRemote:InvokeServer(itemId)
 
 ```lua
 BuyItemRemote.OnServerInvoke = function(player, itemId)
-	if typeof(itemId) ~= "string" then
-		return false, "invalid-item"
-	end
+    if typeof(itemId) ~= "string" then
+        return false, "invalid-item"
+    end
 
-	return true, "ok"
+    return true, "ok"
 end
 ```
 
@@ -61,8 +61,8 @@ end
 
 ```lua
 Remote:FireServer({
-	weapon = "Sword",
-	[1] = "mixed-table",
+    weapon = "Sword",
+    [1] = "mixed-table",
 })
 ```
 

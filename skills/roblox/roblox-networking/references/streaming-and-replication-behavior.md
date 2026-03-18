@@ -21,8 +21,8 @@
 
 ```lua
 TeamChangedRemote.OnClientEvent:Connect(function()
-	local character = player.Character or player.CharacterAdded:Wait()
-	local badge = character:WaitForChild("PoliceBadge")
+    local character = player.Character or player.CharacterAdded:Wait()
+    local badge = character:WaitForChild("PoliceBadge")
 end)
 ```
 
@@ -33,7 +33,7 @@ end)
 
 ```lua
 CollectionService:GetInstanceAddedSignal("Interactable"):Connect(function(instance)
-	-- Initialize local behavior when the instance is present.
+    -- Initialize local behavior when the instance is present.
 end)
 ```
 

@@ -147,11 +147,11 @@ local DataStoreService = game:GetService("DataStoreService")
 local profileStore = DataStoreService:GetDataStore("PlayerProfiles")
 
 local function saveCoins(userId, delta)
-	return profileStore:UpdateAsync(("player/%d"):format(userId), function(current, keyInfo)
-		current = current or {schemaVersion = 1, coins = 0}
-		current.coins += delta
-		return current, keyInfo:GetUserIds(), keyInfo:GetMetadata()
-	end)
+    return profileStore:UpdateAsync(("player/%d"):format(userId), function(current, keyInfo)
+        current = current or {schemaVersion = 1, coins = 0}
+        current.coins += delta
+        return current, keyInfo:GetUserIds(), keyInfo:GetMetadata()
+    end)
 end
 ```
 

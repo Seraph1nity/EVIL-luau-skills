@@ -22,11 +22,11 @@
 
 ```lua
 local function isNaN(n)
-	return n ~= n
+    return n ~= n
 end
 
 local function isInf(n)
-	return math.abs(n) == math.huge
+    return math.abs(n) == math.huge
 end
 ```
 
@@ -38,8 +38,8 @@ end
 
 ```lua
 LightningRemote.OnServerEvent:Connect(function(player, strikePosition)
-	-- Validate type, cooldown, permission, and range.
-	LightningRemote:FireAllClients(player, strikePosition)
+    -- Validate type, cooldown, permission, and range.
+    LightningRemote:FireAllClients(player, strikePosition)
 end)
 ```
 
@@ -57,7 +57,7 @@ end)
 
 ```lua
 if typeof(item) ~= "Instance" or not item:IsDescendantOf(ItemCatalog) then
-	return
+    return
 end
 ```
 
@@ -65,7 +65,7 @@ end
 
 ```lua
 Remote.OnServerEvent:Connect(function(_, payload)
-	Remote:FireAllClients(payload)
+    Remote:FireAllClients(payload)
 end)
 ```
 

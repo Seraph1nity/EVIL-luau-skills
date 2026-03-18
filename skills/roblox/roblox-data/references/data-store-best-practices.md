@@ -33,9 +33,9 @@ Benefits:
 
 ```lua
 {
-	schemaVersion = 2,
-	stats = {...},
-	items = {...},
+    schemaVersion = 2,
+    stats = {...},
+    items = {...},
 }
 ```
 
@@ -61,10 +61,10 @@ Better pattern:
 
 ```lua
 {
-	schemaVersion = 4,
-	coins = 90,
-	inventory = {"bow"},
-	settings = {music = false},
+    schemaVersion = 4,
+    coins = 90,
+    inventory = {"bow"},
+    settings = {music = false},
 }
 ```
 

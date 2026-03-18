@@ -44,7 +44,7 @@ local SharedFolder = ReplicatedStorage:WaitForChild("SharedFolder")
 
 ```lua
 ClaimCheckpointRemote.OnServerEvent:Connect(function(player, checkpointId)
-	-- Server verifies order and updates progression.
+    -- Server verifies order and updates progression.
 end)
 ```
 
@@ -52,6 +52,6 @@ end)
 
 ```lua
 CountdownRemote.OnClientEvent:Connect(function(secondsRemaining)
-	print(secondsRemaining)
+    print(secondsRemaining)
 end)
 ```

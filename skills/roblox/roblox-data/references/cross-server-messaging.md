@@ -44,8 +44,8 @@
 local MessagingService = game:GetService("MessagingService")
 
 local connection = MessagingService:SubscribeAsync("jobs-available", function(message)
-	print(message.Data)
-	-- Re-check queue or map here.
+    print(message.Data)
+    -- Re-check queue or map here.
 end)
 ```
 
@@ -55,7 +55,7 @@ end)
 local MessagingService = game:GetService("MessagingService")
 
 MessagingService:PublishAsync("profile-invalidated", {
-	key = "player/12345/profile",
-	reason = "save-complete",
+    key = "player/12345/profile",
+    reason = "save-complete",
 })
 ```

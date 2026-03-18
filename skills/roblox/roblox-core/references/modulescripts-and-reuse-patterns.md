@@ -23,7 +23,7 @@
 local module = {}
 
 function module.greet(name)
-	return "Hello, " .. name
+    return "Hello, " .. name
 end
 
 return module
@@ -33,8 +33,8 @@ return module
 
 ```lua
 local RoundConfig = {
-	LengthSeconds = 120,
-	MaxPlayers = 8,
+    LengthSeconds = 120,
+    MaxPlayers = 8,
 }
 
 return RoundConfig
@@ -49,7 +49,7 @@ local changed = Instance.new("BindableEvent")
 Switch.Changed = changed.Event
 
 function Switch.flip(state)
-	changed:Fire(state)
+    changed:Fire(state)
 end
 
 return Switch

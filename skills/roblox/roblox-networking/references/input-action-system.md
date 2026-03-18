@@ -31,7 +31,7 @@
 local inputAction = script.Parent
 
 inputAction.Pressed:Connect(function()
-	print("Action pressed")
+    print("Action pressed")
 end)
 ```
 
@@ -54,6 +54,6 @@ end)
 
 ```lua
 UserInputService.InputBegan:Connect(function(input)
-	-- Do not use raw device events as the primary authoritative input contract.
+    -- Do not use raw device events as the primary authoritative input contract.
 end)
 ```

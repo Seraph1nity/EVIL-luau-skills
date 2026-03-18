@@ -25,11 +25,11 @@
 local HttpService = game:GetService('HttpService')
 
 local response = HttpService:RequestAsync({
-	Url = 'https://apis.roblox.com/cloud/v2/groups/123',
-	Method = 'GET',
-	Headers = {
-		['x-api-key'] = HttpService:GetSecret('APIKey'),
-	},
+    Url = 'https://apis.roblox.com/cloud/v2/groups/123',
+    Method = 'GET',
+    Headers = {
+        ['x-api-key'] = HttpService:GetSecret('APIKey'),
+    },
 })
 ```
 
@@ -37,15 +37,15 @@ local response = HttpService:RequestAsync({
 
 ```lua
 local response = HttpService:RequestAsync({
-	Url = 'https://apis.roblox.com/cloud/v2/groups/123/memberships/456',
-	Method = 'PATCH',
-	Headers = {
-		['Content-Type'] = 'application/json',
-		['x-api-key'] = HttpService:GetSecret('APIKey'),
-	},
-	Body = HttpService:JSONEncode({
-		role = 'groups/123/roles/789',
-	}),
+    Url = 'https://apis.roblox.com/cloud/v2/groups/123/memberships/456',
+    Method = 'PATCH',
+    Headers = {
+        ['Content-Type'] = 'application/json',
+        ['x-api-key'] = HttpService:GetSecret('APIKey'),
+    },
+    Body = HttpService:JSONEncode({
+        role = 'groups/123/roles/789',
+    }),
 })
 ```
 

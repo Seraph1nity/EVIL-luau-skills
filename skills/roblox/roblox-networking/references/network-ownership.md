@@ -21,19 +21,19 @@
 
 ```lua
 vehicleSeat.Changed:Connect(function(prop)
-	if prop ~= "Occupant" then
-		return
-	end
+    if prop ~= "Occupant" then
+        return
+    end
 
-	local humanoid = vehicleSeat.Occupant
-	if humanoid then
-		local player = Players:GetPlayerFromCharacter(humanoid.Parent)
-		if player then
-			vehicleSeat:SetNetworkOwner(player)
-		end
-	else
-		vehicleSeat:SetNetworkOwnershipAuto()
-	end
+    local humanoid = vehicleSeat.Occupant
+    if humanoid then
+        local player = Players:GetPlayerFromCharacter(humanoid.Parent)
+        if player then
+            vehicleSeat:SetNetworkOwner(player)
+        end
+    else
+        vehicleSeat:SetNetworkOwnershipAuto()
+    end
 end)
 ```
 

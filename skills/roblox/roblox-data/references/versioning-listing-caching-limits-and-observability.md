@@ -86,7 +86,6 @@ local value = store:GetAsync(key, options)
 ```lua
 local budget = DataStoreService:GetRequestBudgetForRequestType(Enum.DataStoreRequestType.UpdateAsync)
 if budget <= 0 then
-	return false
+    return false
 end
 ```
-

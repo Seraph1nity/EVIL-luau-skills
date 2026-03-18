@@ -49,7 +49,7 @@ camera.CameraType = Enum.CameraType.Scriptable
 
 ```lua
 local Config = {
-	WalkSpeed = 16,
+    WalkSpeed = 16,
 }
 
 return Config

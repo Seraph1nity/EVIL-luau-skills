@@ -37,9 +37,9 @@ local RunService = game:GetService("RunService")
 local Simulation = {}
 
 function Simulation.Initialize()
-	RunService:BindToSimulation(function(deltaTime)
-		-- Read synchronized inputs and update core state.
-	end)
+    RunService:BindToSimulation(function(deltaTime)
+        -- Read synchronized inputs and update core state.
+    end)
 end
 
 return Simulation
@@ -56,6 +56,6 @@ return Simulation
 
 ```lua
 RunService.RenderStepped:Connect(function()
-	-- Read synchronized state and play sounds or VFX.
+    -- Read synchronized state and play sounds or VFX.
 end)
 ```
