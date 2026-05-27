@@ -11,19 +11,19 @@ Agent skills for Luau and Roblox development.
 Install all skills from this repository:
 
 ```bash
-npx skills add stackfox-labs/luau-skills
+npx skills add luumenlabs/luau-skills
 ```
 
 List available skills:
 
 ```bash
-npx skills add stackfox-labs/luau-skills --list
+npx skills add luumenlabs/luau-skills --list
 ```
 
 Install a specific skill:
 
 ```bash
-npx skills add stackfox-labs/luau-skills --skill luau-core
+npx skills add luumenlabs/luau-skills --skill luau-core
 ```
 
 ---
@@ -68,7 +68,7 @@ When contributing, keep skills:
 
 ## Maintained by
 
-StackFox Labs
+Luumen
 
 ---
 
