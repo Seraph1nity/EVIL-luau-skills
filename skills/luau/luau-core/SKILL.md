@@ -1,53 +1,167 @@
----
+﻿---
 name: luau-core
-description: "Use for idiomatic pure Luau syntax, functions, tables, control flow, metatables, coroutines, standard library behavior, and Lua compatibility outside Roblox APIs, deep typing, or performance tuning."
+description: "Use for idiomatic, correct pure Luau language work focused on syntax, functions, tables, control flow, metatables, standard library behavior, and Lua compatibility details outside Roblox APIs, deep typing, or performance tuning."
 ---
 
 # luau-core
 
 ## When to Use
 
-Use for plain Luau syntax, declarations, scope, functions, closures, tables, iteration, metatables, coroutines, standard-library behavior, and Luau-versus-Lua compatibility.
+Use this skill when the task is primarily about plain Luau language behavior:
 
-Do not use this skill when the main task concerns deep type design, runtime optimization, or Roblox engine APIs.
+- Writing or fixing pure Luau syntax.
+- Choosing idiomatic control flow, variable scope, or function structure.
+- Working with tables as arrays, dictionaries, or object-like values.
+- Using the standard library correctly.
+- Applying metatables for indexing, operators, iteration, or object-like patterns.
+- Checking whether a Lua feature or idiom is compatible with Luau.
+
+Do not use this skill when the task is mainly about:
+
+- Luau type annotations, generics, inference, refinements, or strictness policy.
+- Profiling, optimization strategy, or performance tradeoffs.
+- Roblox engine APIs, services, events, classes, networking, data, or gameplay architecture.
 
 ## Decision Rules
 
-- Keep examples host-agnostic unless Roblox behavior is requested.
-- Treat Luau as Lua 5.1 plus selected Luau extensions; do not assume later Lua features are present.
-- Use `const` for bindings that must not be reassigned and `local` for intentionally mutable bindings.
-- Prefer generalized iteration for ordinary table/custom-container traversal; use `pairs` when raw table traversal is specifically required.
-- Hand off types to `luau-types`, runtime costs to `luau-performance`, and engine APIs to the relevant `roblox/*` skill.
+- Use this skill if the answer can stay within pure Luau syntax, semantics, idioms, and standard library usage.
+- If the task centers on type aliases, annotations, generics, exported types, or analyzer behavior, hand off to `luau-types`.
+- If the task centers on allocation patterns, hot loops, benchmarking, profiling, or optimization strategy, hand off to `luau-performance`.
+- If the task depends on `game`, `Instance`, services, remotes, datastores, UI, physics, or other Roblox runtime concepts, use the appropriate `roblox/*` skill instead.
+- If a request mixes core language work with out-of-scope topics, answer only the pure Luau portion and explicitly exclude the rest.
+- If unsure, prefer the narrower interpretation and omit material that could overlap another skill.
 
 ## Instructions
 
-1. Prefer local scope and intentional mutability.
-2. Use Luau-specific constructs where they improve clarity: `if` expressions, conditional bindings, compound assignments, generalized iteration, and backtick interpolation.
-3. Remember that `const` protects a binding, not the referenced table.
-4. Use `:` when a method receives `self`; use `. ` for plain function access.
-5. Use `pcall` / `xpcall` only when a caller has a meaningful recovery path.
-6. Treat coroutines as cooperative execution, not automatic parallelism.
-7. Call out compatibility limits such as unsupported `goto`, native bitwise operators, and Lua 5.4 to-be-closed variables.
-8. Keep Roblox objects and services out of pure-Luau examples.
+1. Treat Luau as Lua 5.1 plus selected Luau extensions. Do not assume Lua 5.2+ features unless Luau explicitly supports them.
+2. Prefer `local` variables and `local function` declarations by default. Use globals only when the broader scope is required by the task.
+3. Keep control flow direct. Prefer normal `if`, `elseif`, `else`, loops, `break`, and `continue` over clever boolean tricks.
+4. Use Luau-specific syntax when it improves correctness or readability:
+   - `if ... then ... else ...` expressions instead of `a and b or c` ternary emulation.
+   - Compound assignment such as `+=` when the left side should only be evaluated once.
+   - Generalized iteration `for k, v in table do` when iterating a table directly is the clearest form.
+5. Model tables intentionally:
+   - Arrays for ordered numeric sequences.
+   - Dictionaries for keyed lookup.
+   - Metatable-backed records only when custom behavior materially improves the API.
+6. Use `:` for method definitions and calls that conceptually pass `self`; use `.` for plain function access.
+7. Prefer built-in library functions over handwritten helpers when the standard library already expresses the operation clearly.
+8. Use metatables sparingly and explicitly. Define only the metamethods needed for the abstraction and avoid surprising behavior.
+9. When discussing compatibility, call out unsupported assumptions early, such as `goto`, bitwise operators, integer-only reasoning, or full Lua standard library access.
+10. Keep all examples host-agnostic and pure Luau. Do not rely on Roblox engine objects or services.
 
 ## Using References
 
-- `references/getting-started-and-syntax.md`: syntax and common language extensions.
-- `references/const-bindings.md`: const semantics and table freezing.
-- `references/conditional-bindings.md`: `if local`, `if const`, `while local`, and `while const`.
-- `references/string-interpolation.md`: backtick strings, escaping, and limitations.
-- `references/generalized-iteration.md`: direct table traversal and `__iter`.
-- `references/coroutines.md`: coroutine lifecycle, yielding, resuming, and cancellation.
-- `references/functions-tables-operators-scope-and-control-structures.md`: core execution model.
-- `references/metatables-and-userdata-concepts.md`: metamethods and userdata.
-- `references/library-and-grammar-reference.md`: libraries and grammar.
-- `references/compatibility-notes.md`: compatibility constraints.
+- Open `references/getting-started-and-syntax.md` for syntax forms, literals, assignments, expression forms, and Luau-only syntax additions.
+- Open `references/functions-tables-operators-scope-and-control-structures.md` for the core execution model: functions, closures, tables, truthiness, iteration, and control flow.
+- Open `references/metatables-and-userdata-concepts.md` for metamethod behavior, object-like table patterns, raw operations, and userdata boundaries.
+- Open `references/library-and-grammar-reference.md` for standard-library selection and compact grammar reminders for statements and expressions.
+- Open `references/compatibility-notes.md` when a request compares Luau with Lua or depends on version-specific behavior.
+- Do not open or cite references outside this skill unless the task clearly crosses into another skill's scope.
 
 ## Checklist
 
-- Examples are valid Luau, not assumed Lua 5.4.
-- Scope and mutability are intentional.
-- Conditional bindings use truthy initializers.
-- Iteration semantics match the data structure.
-- Coroutine errors and cancellation are considered.
-- No unrelated type, performance, or Roblox guidance is mixed in.
+- The solution is valid Luau syntax.
+- Scope is explicit and defaults to `local`.
+- Control flow is clear and uses the simplest correct construct.
+- Table usage is intentional: array, dictionary, or metatable-backed record.
+- Iteration choice matches the data shape.
+- Standard library usage is correct and simpler than a custom helper.
+- Any metatable behavior is minimal, predictable, and documented in code if non-obvious.
+- No deep type-system material is included.
+- No performance-tuning guidance is included.
+- No Roblox engine APIs or architecture advice is included.
+
+## Common Mistakes
+
+- Treating `0` or `""` as falsy. In Luau, only `false` and `nil` are falsy.
+- Using `a and b or c` as a ternary replacement when `b` can be `false` or `nil`.
+- Assuming arrays are zero-based instead of one-based.
+- Mixing method and function syntax, such as defining with `:` and calling with `.`.
+- Relying on dictionary iteration order.
+- Forgetting that missing function arguments become `nil` and extra arguments are ignored.
+- Using globals where locals or closures are the correct fit.
+- Overusing metatables for simple data containers.
+- Assuming newer Lua features like `goto`, bitwise operators, or integer semantics exist in Luau.
+
+## Examples
+
+### Use `if` expressions instead of boolean ternary tricks
+
+```luau
+local function labelScore(score)
+    return if score >= 100 then "high" else "normal"
+end
+```
+
+### Prefer locals and straightforward control flow
+
+```luau
+local function firstPositive(values)
+    for _, value in values do
+        if value > 0 then
+            return value
+        end
+    end
+
+    return nil
+end
+```
+
+### Use tables intentionally
+
+```luau
+local queue = {}
+
+queue[#queue + 1] = "a"
+queue[#queue + 1] = "b"
+
+local first = table.remove(queue, 1)
+```
+
+### Use method syntax for object-like tables
+
+```luau
+local Counter = {}
+Counter.__index = Counter
+
+function Counter.new()
+    return setmetatable({ value = 0 }, Counter)
+end
+
+function Counter:increment()
+    self.value += 1
+    return self.value
+end
+```
+
+### Add metatables only when behavior is deliberate
+
+```luau
+local Range = {}
+Range.__index = Range
+
+function Range.new(minimum, maximum)
+    return setmetatable({ minimum = minimum, maximum = maximum }, Range)
+end
+
+function Range:contains(value)
+    return value >= self.minimum and value <= self.maximum
+end
+
+function Range:__tostring()
+    return string.format("[%d, %d]", self.minimum, self.maximum)
+end
+```
+
+## Modern Luau language references
+
+For current language features added beyond the Lua 5.1 baseline, consult these focused references before suggesting syntax:
+
+- `references/const-bindings.md` for immutable local bindings and the distinction between binding and value immutability.
+- `references/conditional-bindings.md` for the fully released `if local` / `if const` and `while local` / `while const` syntax.
+- `references/string-interpolation.md` for backtick interpolation and escaping limitations.
+- `references/generalized-iteration.md` for direct table iteration and custom `__iter`.
+- `references/coroutines.md` for cooperative coroutine lifecycle and cancellation.
+
+Prefer these references over assumptions based on Lua 5.4 or another host language. Conditional bindings were fully released in Roblox Studio and live experiences on December 2, 2026; portability to non-Roblox Luau hosts should be checked separately.
