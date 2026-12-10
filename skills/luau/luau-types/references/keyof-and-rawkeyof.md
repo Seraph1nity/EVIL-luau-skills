@@ -22,7 +22,7 @@ end
 
 - `keyof<T>` derives keys exposed by the modeled type, including its type-level member behavior.
 - `rawkeyof<T>` derives raw keys without the same class/member-oriented treatment.
-- Use the form that matches the table or class surface the API intends to expose.
+- Use §keyof§ when modeling normal indexed access and §rawkeyof§ when modeling direct/raw table storage. For a type with §__index§, the two results can differ.
 - The result is a static type, not a runtime list of keys or validation of dynamic input.
 
 Use these functions for table-backed enums, dispatch tables, serializer field names, and typed configuration keys. Prefer a handwritten union when it is clearer or intentionally independent from a table's inferred shape.

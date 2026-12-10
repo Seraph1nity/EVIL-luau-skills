@@ -7,11 +7,8 @@ A type pack represents zero or more types as a sequence. Use packs when a functi
 ```luau
 --!strict
 
-local function callAndReturn<A..., R...>(
-    callback: (A...) -> R...,
-    ...: A...
-): R...
-    return callback(...)
+local function identityPack<T...>(...: T...): T...
+    return ...
 end
 ```
 
@@ -21,7 +18,7 @@ The argument pack `A...` and return pack `R...` preserve the callback contract i
 
 ```luau
 type Callback<Args..., Returns...> = (Args...) -> Returns...
-type StringToNumber = Callback<string, number>
+type StringToNumber = Callback<(string), (number)>
 ```
 
 Type packs can be forwarded through generic aliases and functions. They are sequences, not ordinary single types.
