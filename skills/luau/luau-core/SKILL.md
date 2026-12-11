@@ -153,3 +153,15 @@ function Range:__tostring()
     return string.format("[%d, %d]", self.minimum, self.maximum)
 end
 ```
+
+## Modern Luau language references
+
+For current language features added beyond the Lua 5.1 baseline, consult these focused references before suggesting syntax:
+
+- `references/const-bindings.md` for immutable local bindings and the distinction between binding and value immutability.
+- `references/conditional-bindings.md` for the fully released `if local` / `if const` and `while local` / `while const` syntax.
+- `references/string-interpolation.md` for backtick interpolation and escaping limitations.
+- `references/generalized-iteration.md` for direct table iteration and custom `__iter`.
+- `references/coroutines.md` for cooperative coroutine lifecycle and cancellation.
+
+Prefer these references over assumptions based on Lua 5.4 or another host language. Conditional bindings were fully released in Roblox Studio and live experiences on December 2, 2026; portability to non-Roblox Luau hosts should be checked separately.

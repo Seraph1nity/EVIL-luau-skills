@@ -16,6 +16,7 @@ Use this skill when the task is mainly about identifying or confirming the corre
 - Looking up globals such as `game`, `workspace`, `script`, `plugin`, or `Enum`.
 - Confirming built-in library behavior such as `task`, `math`, `string`, `table`, `os`, or `vector`.
 - Verifying exact parameter shapes, return values, and deprecation status before writing code.
+- Reading and writing fixed-size binary payloads with the `buffer` library.
 
 Do not use this skill when the task is mainly about:
 
@@ -83,6 +84,7 @@ Do not use this skill when the task is mainly about:
 - Open `references/globals-reference.md` when the question involves built-in names available in scripts.
 - Open `references/engine-library-yaml-files.md` when the needed API lives under `task`, `math`, `string`, `table`, `os`, `utf8`, `coroutine`, `debug`, `buffer`, `bit32`, or `vector`.
 - Open `references/datatype-yaml-files.md` when constructor overloads, mutable-vs-immutable behavior, constants, or member lists need careful interpretation.
+- Open `references/buffers-and-binary-data.md` for buffer offsets, integer/float encoding, binary schemas, validation, and serialization.
 
 ## Checklist
 

@@ -159,3 +159,10 @@ end
 
 return magnitude2
 ```
+
+## Additional runtime and compiler references
+
+- `references/native-code-generation.md` documents `--!native` and `@native`. Treat native compilation as an opt-in request, verify host support, and benchmark the actual target workload.
+- `references/garbage-collection-and-allocation.md` covers allocation patterns, ownership, scratch tables, and when pooling is justified.
+
+Do not claim that const declarations or static type annotations automatically improve runtime performance. Measure before optimizing.

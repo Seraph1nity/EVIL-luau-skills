@@ -189,3 +189,13 @@ end
 
 return Counter
 ```
+
+## Advanced type-system references
+
+For newer or more specialized type-system constructs, use the following references:
+
+- `references/type-packs-and-variadics.md` for generic packs, forwarded arguments, and multi-value returns.
+- `references/keyof-and-rawkeyof.md` for type-level key derivation from tables and classes.
+- `references/table-property-modifiers.md` for static read/write capabilities on table properties and indexers.
+
+These constructs are analyzer features, not runtime validation or runtime mutability controls. Validate advanced examples with the analyzer version targeted by the project.

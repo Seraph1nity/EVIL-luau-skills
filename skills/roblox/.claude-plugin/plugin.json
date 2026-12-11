@@ -1,8 +1,6 @@
 {
   "name": "roblox",
-  "version": "1.0.0",
-  "description": "Agent skills for Roblox development, including architecture, networking, APIs, data systems, and cloud workflows.",
-  "author": {
-    "name": "StackFox Labs"
-  }
+  "version": "1.1.0",
+  "description": "Agent skills for Roblox engine development, architecture, UI, networking, data, testing, tooling, and platform integrations.",
+  "author": { "name": "StackFox Labs" }
 }
